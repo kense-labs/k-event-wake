@@ -1,4 +1,4 @@
-namespace core;
+namespace event_wake_core;
 
 import std;
 

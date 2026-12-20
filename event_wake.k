@@ -1,7 +1,7 @@
 namespace event_wake;
 
 import std;
-import .internal.core;
+import .internal.event_wake_core;
 
 struct Waker {
     closed:          bool = false,
@@ -22,7 +22,7 @@ fn wake_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn signal_wake(w: Waker&) -> WakeStatus {
-    if !core::can_wake(w.closed) {
+    if !event_wake_core::can_wake(w.closed) {
         return WakeStatus { ok: false, rc: 1, coalesced: false };
     }
     let coalesced = w.pending;
