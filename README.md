@@ -1,6 +1,6 @@
 # k-event-wake
 
-K1087 · 跨线程唤醒 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1087 · 跨线程唤醒 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 跨线程合并唤醒器，重复唤醒信号合并为单次待消费通知以减少冗余系统调用，关闭后拒绝唤醒。
 
@@ -11,7 +11,7 @@ K1087 · 跨线程唤醒 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_wake;`：
 
 ```sh
-k add kense-labs/k-event-wake --version "^0.1.0"
+k add kense-labs/k-event-wake --version "^0.1.1"
 k lock
 k audit
 ```
