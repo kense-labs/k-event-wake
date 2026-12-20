@@ -1,0 +1,8 @@
+{
+  "scope": "跨线程合并唤醒器，重复唤醒信号合并为单次待消费通知以减少冗余系统调用，关闭后拒绝唤醒。",
+  "domain": "唤醒器关闭状态、是否已有未决唤醒与唤醒代次共 32 组信号合并验证。",
+  "mutant": [
+    "    let coalesced = w.pending;",
+    "    let coalesced = false;"
+  ]
+}
