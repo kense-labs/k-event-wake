@@ -16,12 +16,12 @@ struct WakeStatus {
     coalesced: bool = false,
 }
 
-fn wake_diagnostic(rc: i64) -> const u8[:] {
+inline fn wake_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "waker handle closed";
 }
 
-fn signal_wake(w: Waker&) -> WakeStatus {
+inline fn signal_wake(w: Waker&) -> WakeStatus {
     if !event_wake_core::can_wake(w.closed) {
         return WakeStatus { ok: false, rc: 1, coalesced: false };
     }
@@ -35,7 +35,7 @@ fn signal_wake(w: Waker&) -> WakeStatus {
     return WakeStatus { ok: true, rc: 0, coalesced: coalesced };
 }
 
-fn consume_wake(w: Waker&) -> bool {
+inline fn consume_wake(w: Waker&) -> bool {
     if !w.pending { return false; }
     w.pending = false;
     return true;
